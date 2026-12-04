@@ -25,6 +25,11 @@ except Exception:
     TelegramNotifier = None  # type: ignore
 
 LEDGER = Path(__file__).resolve().parent.parent / "stock_daily_ledger.json"
+# 2026-12-04: PULLBACK — 26 closed, PF 0.79, net -$1,379 (worst PF on the whole board,
+# ≥20-trades & PF<0.9 disable rule). DIPSNAP (PF 1.73) already covers the long-dip entry
+# far more profitably, so PULLBACK is a losing overlap, not unique exposure. Generate no
+# new trades; the existing ledger is kept intact for the record.
+DISABLED = {"PULLBACK"}
 START_EQUITY = 50_000.0
 SHARES = 100                # fixed small size for the paper sim (100 SPY shares)
 SYMBOL = "SPY"
@@ -83,6 +88,8 @@ def main(argv):
 
     led = _load()
     for name, fn in REGISTRY.items():
+        if name in DISABLED:
+            continue  # review-disabled: generate no new trades, keep existing ledger intact
         book = led.setdefault(name, {"equity": START_EQUITY, "trades": []})
         seen = {t["day"] for t in book["trades"]}
         for tr in _simulate(fn, daily, days):

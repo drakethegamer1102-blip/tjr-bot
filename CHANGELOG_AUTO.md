@@ -3,6 +3,30 @@
 Dated log of every change the improvement loop (or its supervising agent) ships.
 One entry per run. Newest first.
 
+## 2026-12-04 (autonomous) — DISABLE stock-daily PULLBACK (PF 0.79, worst on the board)
+
+Ran `strategy_report.py` (intraday equity $86,250, today $0 — all historical closed
+orders; every intraday strategy in config.yaml is `enabled: false`, confirmed via
+`load_settings()`) and `compare_strategies.py 60` for the gate baseline (regime filter on:
+vwap_rev PF 4.91, band_tag 1.36, noise_band 1.11; orb 0.83, tjr 0.73, gap_fade 1.06).
+
+The live money is in the daily engines. Scanned all three daily ledgers for the
+≥20-closed-trades AND PF<0.9 disable rule. Three qualify: stock **PULLBACK** (26 closed,
+PF 0.79, net -$1,379), crypto CRYPTODIP (already disabled 2026-11-18), and futures
+TUESDAY (40 closed, PF 0.84, net -$1,505). Change ONE per run → cut PULLBACK: it has the
+worst PF of any strategy on the entire board, and DIPSNAP (PF 1.73, net +$1,649) already
+captures the long-dip entry far more profitably in the same stock-daily book, so PULLBACK
+is a losing overlap rather than unique exposure. TUESDAY (futures, higher PF, top-earning
+book) is noted for a future run.
+
+Change: added `DISABLED = {"PULLBACK"}` to `scripts/stock_daily_paper.py` and a guard in
+the trade loop (mirrors the 2026-11-18 CRYPTODIP pattern) — generates no new trades, keeps
+the existing ledger intact for the record. No risk control touched; paper only.
+
+Gates: `pytest` 152 passed. `compare_strategies.py 60` intraday aggregate PF unchanged
+(change touches only the stock-daily sim, not the intraday backtest). Stock daily sim runs
+clean with PULLBACK frozen at 26 trades. Committed + pushed.
+
 ## 2026-11-18 (autonomous) — DISABLE crypto-daily CRYPTODIP (PF 0.85, redundant with CRYPTORSI)
 
 Ran `strategy_report.py` (intraday equity $87,391, today -$491 — all historical closed
