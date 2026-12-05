@@ -1802,7 +1802,7 @@
     ]
   },
   "TURNOFMONTH": {
-    "equity": 51275.48000000001,
+    "equity": 50751.570000000014,
     "trades": [
       {
         "day": "2025-05-01",
@@ -3243,6 +3243,24 @@
         "exit": 1603.49,
         "pnl": -252.58,
         "note": "turn-of-month (dom 2/31)"
+      },
+      {
+        "day": "2026-12-05",
+        "coin": "BTC",
+        "side": "long",
+        "entry": 45419.41,
+        "exit": 43823.63,
+        "pnl": -351.34,
+        "note": "turn-of-month (dom 3/31)"
+      },
+      {
+        "day": "2026-12-05",
+        "coin": "ETH",
+        "side": "long",
+        "entry": 1413.1,
+        "exit": 1388.71,
+        "pnl": -172.57,
+        "note": "turn-of-month (dom 3/31)"
       }
     ]
   },
