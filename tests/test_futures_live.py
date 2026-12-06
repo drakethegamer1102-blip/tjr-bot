@@ -80,6 +80,19 @@ def test_engine_paper_never_errors_and_places_no_live_order(monkeypatch):
     msg = eng.open_if_signal("2026-12-06", live_price=float(daily["close"].iloc[-1]), start_eq=50_000.0)
     assert isinstance(msg, str)
 
+def test_gapfill_requires_real_gap_down():
+    """Regression: GAPFILL returns a plan every day (it defers the gap check to the open).
+    The forward-test must confirm the plan's requires_gap_down_pct against the REAL next
+    open, or GAPFILL 'fires' 100% of days. See scripts/futures_forward_test._decide_for_entry."""
+    import scripts.futures_forward_test as F
+    daily = _synthetic_daily(n=260)          # gently RISING -> opens never gap down
+    hist = daily.iloc[:-1]
+    flat_open = float(daily["open"].iloc[-1])
+    assert "GAPFILL" not in F._decide_for_entry(hist, flat_open)   # no gap -> no fire
+    prev_close = float(hist["close"].iloc[-1])
+    gapped_open = prev_close * 0.99          # -1% gap down -> GAPFILL should fire
+    assert "GAPFILL" in F._decide_for_entry(hist, gapped_open)
+
 def test_engine_insufficient_data_skips():
     b = PaperFuturesBroker(log=lambda *a: None)
     short = _synthetic_daily(n=50)

@@ -97,8 +97,17 @@ class FuturesLiveEngine:
             except Exception as e:
                 self.log(f"{name} decide error: {e}")
                 continue
-            if plan:
-                fired.append(name)
+            if not plan:
+                continue
+            # Event strategies (GAPFILL) return a plan every day but only TRADE if the real
+            # open confirms their condition. Confirm against live_price (today's open quote),
+            # else GAPFILL would enter every single day.
+            req = plan.get("requires_gap_down_pct")
+            if req is not None and live_price > 0:
+                prev_close = float(plan.get("prev_close", hist["close"].iloc[-1]))
+                if (live_price - prev_close) / prev_close > -req:
+                    continue        # open did not gap down enough -> no entry
+            fired.append(name)
         if not fired:
             return "skip: no live-ready strategy fired today"
 
