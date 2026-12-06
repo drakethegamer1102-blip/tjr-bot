@@ -13,12 +13,27 @@ on:
   # Times are UTC, tuned for US Eastern DAYLIGHT (EDT = UTC-4); in winter (EST) each fires 1h
   # later in ET. The nightly review commits config, keeping the schedule from auto-disabling.
   schedule:
-    - cron: "35 13 * * 1-5"   # 09:35 ET  -> rebound-open
-    - cron: "55 19 * * 1-5"   # 15:55 ET  -> rebound-close
-    - cron: "5 20 * * 1-5"    # 16:05 ET  -> summary
-    - cron: "10 20 * * 5"     # 16:10 ET Fri -> weekly
-    - cron: "20 20 * * 1-5"   # 16:20 ET  -> orb-futures (futures/crypto/stock sims + digest)
-    - cron: "30 20 * * 1-5"   # 16:30 ET  -> review (nightly auto-tune)
+    # Each job is scheduled at BOTH its EDT (UTC-4) and EST (UTC-5) UTC time; the resolve-mode
+    # step below runs it only when the America/New_York wall clock actually matches, so exactly
+    # one fires per day year-round through every DST change (no seasonal maintenance).
+    # rebound-open 09:35 ET
+    - cron: "35 13 * * 1-5"   # EDT
+    - cron: "35 14 * * 1-5"   # EST
+    # rebound-close 15:55 ET
+    - cron: "55 19 * * 1-5"   # EDT
+    - cron: "55 20 * * 1-5"   # EST
+    # summary 16:05 ET
+    - cron: "5 20 * * 1-5"    # EDT
+    - cron: "5 21 * * 1-5"    # EST
+    # weekly (Fri) 16:10 ET
+    - cron: "10 20 * * 5"     # EDT
+    - cron: "10 21 * * 5"     # EST
+    # orb-futures (sims + digest) 16:20 ET
+    - cron: "20 20 * * 1-5"   # EDT
+    - cron: "20 21 * * 1-5"   # EST
+    # review (nightly auto-tune) 16:30 ET
+    - cron: "30 20 * * 1-5"   # EDT
+    - cron: "30 21 * * 1-5"   # EST
   workflow_dispatch:
     inputs:
       mode:
@@ -59,14 +74,19 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
           else
-            case "${{ github.event.schedule }}" in
-              "35 13 * * 1-5")     echo "mode=rebound-open" >> "$GITHUB_OUTPUT" ;;
-              "55 19 * * 1-5")     echo "mode=rebound-close" >> "$GITHUB_OUTPUT" ;;
-              "5 20 * * 1-5")      echo "mode=summary" >> "$GITHUB_OUTPUT" ;;
-              "10 20 * * 5")       echo "mode=weekly" >> "$GITHUB_OUTPUT" ;;
-              "20 20 * * 1-5")     echo "mode=orb-futures" >> "$GITHUB_OUTPUT" ;;
-              "30 20 * * 1-5")     echo "mode=review" >> "$GITHUB_OUTPUT" ;;
-              *)                   echo "mode=healthcheck" >> "$GITHUB_OUTPUT" ;;
+            # DST-proof: map the mode from the ACTUAL America/New_York wall-clock time, not the
+            # cron string (each job is scheduled at both EDT and EST UTC times; only the one that
+            # lands on the right ET HH:MM runs — the other resolves to 'skip' and no step fires).
+            ET=$(TZ=America/New_York date +%H:%M)
+            ETDOW=$(TZ=America/New_York date +%u)   # 1=Mon..7=Sun
+            case "$ET" in
+              "09:35") echo "mode=rebound-open"  >> "$GITHUB_OUTPUT" ;;
+              "15:55") echo "mode=rebound-close" >> "$GITHUB_OUTPUT" ;;
+              "16:05") echo "mode=summary"       >> "$GITHUB_OUTPUT" ;;
+              "16:10") if [ "$ETDOW" = "5" ]; then echo "mode=weekly" >> "$GITHUB_OUTPUT"; else echo "mode=skip" >> "$GITHUB_OUTPUT"; fi ;;
+              "16:20") echo "mode=orb-futures"   >> "$GITHUB_OUTPUT" ;;
+              "16:30") echo "mode=review"        >> "$GITHUB_OUTPUT" ;;
+              *)       echo "mode=skip"          >> "$GITHUB_OUTPUT" ;;  # wrong-offset twin: no-op
             esac
           fi
 
