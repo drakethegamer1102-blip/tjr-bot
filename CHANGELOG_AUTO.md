@@ -3,6 +3,28 @@
 Dated log of every change the improvement loop (or its supervising agent) ships.
 One entry per run. Newest first.
 
+## 2026-12-07 (autonomous) — NO CHANGE (nothing clears the gates)
+
+Ran `strategy_report.py` (intraday equity $86,250, today $0 — all historical closed
+orders; every intraday strategy in config.yaml is `enabled: false`, confirmed via
+`load_settings()` grep) and `compare_strategies.py 60`.
+
+Backtest (regime ON): vwap_rev PF 5.03 (22t), band_tag 1.78 (42t), noise_band 1.06
+(224t), gap_fade 1.08 (9t), orb 0.87 (183t), tjr 0.84 (65t).
+
+Decision: **make no change.** Reasons, per the anti-overfit rules:
+- All intraday strategies already OFF → nothing live qualifies for a disable
+  (apex.orb live PF 0.73 over 62t is already disabled).
+- No dormant strategy clears the enable gate (PF≥1.2 AND ≥150 trades): noise_band is
+  224t but only PF 1.06; the high-PF names (vwap_rev 5.03, band_tag 1.78) have far
+  too few trades (22 / 42); orb loses (0.87).
+- Priority regime/trend filter already shipped (`tjrbot/regime.py`, wired into
+  engine/backtest/strategies).
+
+Gates: `pytest` 163/163 passed. No code/config touched, so the backtest baseline is
+unchanged. Sent `strategy_report.py --telegram` + a no-change note. Only this changelog
+entry is committed.
+
 ## 2026-12-04 (autonomous) — DISABLE stock-daily PULLBACK (PF 0.79, worst on the board)
 
 Ran `strategy_report.py` (intraday equity $86,250, today $0 — all historical closed
