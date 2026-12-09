@@ -3,6 +3,29 @@
 Dated log of every change the improvement loop (or its supervising agent) ships.
 One entry per run. Newest first.
 
+## 2026-12-09 (autonomous) — NO CHANGE (nothing clears the gates)
+
+Ran `strategy_report.py` (equity $86,250, today $0 — all historical closed orders;
+every intraday strategy in config.yaml is `enabled: false`, confirmed via
+`load_settings()` grep: only `enabled: true` lines are news_filter + universe screener)
+and `compare_strategies.py 60`.
+
+Backtest (regime ON): vwap_rev PF 3.44 (27t), band_tag 1.36 (47t), noise_band 1.13
+(218t), gap_fade 1.07 (11t), orb 0.81 (181t), tjr 0.75 (68t).
+(regime OFF): vwap_rev 1.29 (80t), band_tag 1.26 (82t), noise_band 1.13 (218t),
+gap_fade 1.07 (11t), orb 0.81 (181t), tjr 0.80 (72t).
+
+Decision: **make no change** — same posture as 12-07, per anti-overfit rules:
+- All intraday strategies already OFF → nothing live qualifies for a disable.
+- No dormant strategy clears the enable gate (named momentum/rsi_pullback/orb, PF≥1.2
+  AND ≥150t): orb 0.81 loses, rsi_pullback 0.88 loses.
+- noise_band is the only non-losing high-sample name (218t) but PF 1.13 < 1.2 bar and
+  not in the enable list; vwap_rev/band_tag high PF but 27t/47t < 150t sample.
+- Thin/insufficient data everywhere → report only.
+
+Gates: `pytest` 163/163 passed. Backtest unchanged (no code touched). Heartbeat +
+report + summary sent to Telegram.
+
 ## 2026-12-07 (autonomous) — NO CHANGE (nothing clears the gates)
 
 Ran `strategy_report.py` (intraday equity $86,250, today $0 — all historical closed
