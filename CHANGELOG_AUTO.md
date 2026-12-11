@@ -3,6 +3,31 @@
 Dated log of every change the improvement loop (or its supervising agent) ships.
 One entry per run. Newest first.
 
+## 2026-12-11 (autonomous) — NO CHANGE (nothing clears the gates)
+
+Ran `strategy_report.py` (equity $86,250, today $0) and `compare_strategies.py 60`.
+
+Intraday roster (apex/riptide) remains fully disabled in config.yaml — the only
+`enabled: true` entries are `news_filter` + the `universe` screener. The report's P&L
+(apex.orb -$2,116 / 62t PF 0.73, squeeze -$273, band_tag -$91, vwap_rev -$31) is stale
+historical ledger from before the 2026-08-26 intraday cut, not live trading.
+
+60d backtest (free IEX, indicative):
+- regime ON: vwap_rev PF 2.89 (27t), band_tag 1.36 (47t), noise_band 1.10 (228t),
+  gap_fade 1.12 (12t), orb 0.77 (195t), tjr 0.88 (72t).
+- regime OFF: vwap_rev 1.25 (81t), band_tag 1.23 (83t), noise_band 1.10 (228t),
+  gap_fade 1.12 (12t), orb 0.77 (195t), tjr 0.92 (75t).
+
+Re-enable gate is PF≥1.2 AND ≥150 trades: the only names above 1.2 PF (vwap_rev,
+band_tag) are far under the 150-trade sample floor; the only name over 150 trades
+(noise_band 228t, orb 195t) is under 1.2 PF. Nothing qualifies. No disable candidate
+either — the whole intraday roster is already off. Per protocol (thin/ungated evidence
+→ report only), changed nothing. Safety rails untouched (paper, 5% daily halt, brackets,
+kill-switch). Clean git tree, no code change, no push beyond this changelog entry.
+
+Daily bots (crypto/futures/stock daily, separate cloud scripts, out of this engine's
+scope): ledgers non-empty and intact, not touched.
+
 ## 2026-12-09 (autonomous) — NO CHANGE (nothing clears the gates)
 
 Ran `strategy_report.py` (equity $86,250, today $0 — all historical closed orders;
