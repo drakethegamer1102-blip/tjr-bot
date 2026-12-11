@@ -28,6 +28,10 @@ from tjrbot.strategies.futures_daily_v3 import REGISTRY as _REG3
 # 9 validated daily futures strategies: DAYBREAK/REBOUND/GAPFILL + TUESDAY/CAPITULATION/DIPBUYER
 # + RSI2/IBS/BOLLREV (v3 mean-reversion batch)
 REGISTRY = {**_REG1, **_REG2, **_REG3}
+# Disabled per IMPROVEMENT_PROTOCOL.md (>=20 closed AND PF<0.9); ledger record kept intact.
+# 2026-12-11: TUESDAY — 40 closed, PF 0.84, net -$1,505; since 09-01 6t PF 0.04. Also already
+# cut from the live-ready MES set by the realistic-cost re-validation (12-06).
+DISABLED = {"TUESDAY"}
 
 try:
     from tjrbot.notify.telegram import TelegramNotifier
@@ -106,6 +110,8 @@ def main(argv):
 
     led = _load()
     for name, fn in REGISTRY.items():
+        if name in DISABLED:
+            continue  # review-disabled: no new trades, existing ledger preserved
         book = led.setdefault(name, {"equity": START_EQUITY, "trades": []})
         seen = {t["day"] for t in book["trades"]}
         for tr in _simulate(fn, daily, days):

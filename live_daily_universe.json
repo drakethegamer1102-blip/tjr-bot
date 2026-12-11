@@ -1,0 +1,336 @@
+{
+  "gate": {
+    "n_full": 40,
+    "pf_full": 1.25,
+    "n_recent": 15,
+    "pf_recent": 1.1
+  },
+  "recent_from": "2021-01-01",
+  "generated": "2026-12-11",
+  "pairs": [
+    {
+      "strategy": "DIPSNAP",
+      "symbol": "SPY",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 164,
+        "pf": 1.54,
+        "win": 61.0,
+        "exp_bp": 18.9
+      },
+      "recent": {
+        "n": 45,
+        "pf": 2.41,
+        "win": 64.4,
+        "exp_bp": 33.3
+      }
+    },
+    {
+      "strategy": "PULLBACK",
+      "symbol": "SPY",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 314,
+        "pf": 1.6,
+        "win": 59.6,
+        "exp_bp": 23.8
+      },
+      "recent": {
+        "n": 92,
+        "pf": 1.29,
+        "win": 56.5,
+        "exp_bp": 13.2
+      }
+    },
+    {
+      "strategy": "TUESDAY-EQ",
+      "symbol": "SPY",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 546,
+        "pf": 1.52,
+        "win": 55.1,
+        "exp_bp": 19.2
+      },
+      "recent": {
+        "n": 109,
+        "pf": 1.19,
+        "win": 46.8,
+        "exp_bp": 6.7
+      }
+    },
+    {
+      "strategy": "REBOUND",
+      "symbol": "SPY",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 1306,
+        "pf": 1.26,
+        "win": 55.7,
+        "exp_bp": 11.3
+      },
+      "recent": {
+        "n": 318,
+        "pf": 1.34,
+        "win": 55.0,
+        "exp_bp": 13.3
+      }
+    },
+    {
+      "strategy": "CAPITULATION",
+      "symbol": "SPY",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 481,
+        "pf": 1.25,
+        "win": 55.1,
+        "exp_bp": 15.8
+      },
+      "recent": {
+        "n": 96,
+        "pf": 1.16,
+        "win": 46.9,
+        "exp_bp": 8.1
+      }
+    },
+    {
+      "strategy": "IBS",
+      "symbol": "SPY",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 1271,
+        "pf": 1.27,
+        "win": 55.7,
+        "exp_bp": 11.4
+      },
+      "recent": {
+        "n": 283,
+        "pf": 1.23,
+        "win": 54.4,
+        "exp_bp": 8.8
+      }
+    },
+    {
+      "strategy": "BOLLREV",
+      "symbol": "SPY",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 182,
+        "pf": 1.6,
+        "win": 60.4,
+        "exp_bp": 21.4
+      },
+      "recent": {
+        "n": 49,
+        "pf": 2.09,
+        "win": 63.3,
+        "exp_bp": 32.9
+      }
+    },
+    {
+      "strategy": "DIPSNAP",
+      "symbol": "QQQ",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 180,
+        "pf": 1.46,
+        "win": 60.0,
+        "exp_bp": 19.3
+      },
+      "recent": {
+        "n": 47,
+        "pf": 1.92,
+        "win": 63.8,
+        "exp_bp": 28.6
+      }
+    },
+    {
+      "strategy": "PULLBACK",
+      "symbol": "QQQ",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 339,
+        "pf": 1.38,
+        "win": 56.9,
+        "exp_bp": 18.9
+      },
+      "recent": {
+        "n": 90,
+        "pf": 1.1,
+        "win": 55.6,
+        "exp_bp": 6.0
+      }
+    },
+    {
+      "strategy": "TUESDAY-EQ",
+      "symbol": "QQQ",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 521,
+        "pf": 1.35,
+        "win": 53.9,
+        "exp_bp": 17.9
+      },
+      "recent": {
+        "n": 108,
+        "pf": 1.16,
+        "win": 47.2,
+        "exp_bp": 7.5
+      }
+    },
+    {
+      "strategy": "IBS",
+      "symbol": "QQQ",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 1267,
+        "pf": 1.32,
+        "win": 55.1,
+        "exp_bp": 18.2
+      },
+      "recent": {
+        "n": 284,
+        "pf": 1.29,
+        "win": 52.5,
+        "exp_bp": 15.5
+      }
+    },
+    {
+      "strategy": "BOLLREV",
+      "symbol": "QQQ",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 174,
+        "pf": 1.6,
+        "win": 60.3,
+        "exp_bp": 25.5
+      },
+      "recent": {
+        "n": 52,
+        "pf": 1.63,
+        "win": 59.6,
+        "exp_bp": 23.6
+      }
+    },
+    {
+      "strategy": "DIPSNAP",
+      "symbol": "IWM",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 150,
+        "pf": 1.78,
+        "win": 64.0,
+        "exp_bp": 28.8
+      },
+      "recent": {
+        "n": 45,
+        "pf": 1.79,
+        "win": 62.2,
+        "exp_bp": 32.1
+      }
+    },
+    {
+      "strategy": "TUESDAY-EQ",
+      "symbol": "IWM",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 570,
+        "pf": 1.36,
+        "win": 54.0,
+        "exp_bp": 17.8
+      },
+      "recent": {
+        "n": 119,
+        "pf": 1.35,
+        "win": 53.8,
+        "exp_bp": 14.5
+      }
+    },
+    {
+      "strategy": "IBS",
+      "symbol": "IWM",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 1340,
+        "pf": 1.3,
+        "win": 52.7,
+        "exp_bp": 15.6
+      },
+      "recent": {
+        "n": 314,
+        "pf": 1.2,
+        "win": 51.9,
+        "exp_bp": 10.0
+      }
+    },
+    {
+      "strategy": "IBS",
+      "symbol": "DIA",
+      "kind": "equity",
+      "mode": "c2c",
+      "full": {
+        "n": 1259,
+        "pf": 1.31,
+        "win": 56.7,
+        "exp_bp": 11.9
+      },
+      "recent": {
+        "n": 290,
+        "pf": 1.25,
+        "win": 54.5,
+        "exp_bp": 7.9
+      }
+    },
+    {
+      "strategy": "MOONSHOT",
+      "symbol": "ETH/USD",
+      "kind": "crypto",
+      "mode": "c2c",
+      "full": {
+        "n": 161,
+        "pf": 1.28,
+        "win": 45.3,
+        "exp_bp": 41.0
+      },
+      "recent": {
+        "n": 105,
+        "pf": 1.37,
+        "win": 43.8,
+        "exp_bp": 47.6
+      }
+    },
+    {
+      "strategy": "BOLLREV",
+      "symbol": "ETH/USD",
+      "kind": "crypto",
+      "mode": "c2c",
+      "full": {
+        "n": 51,
+        "pf": 1.43,
+        "win": 56.9,
+        "exp_bp": 73.5
+      },
+      "recent": {
+        "n": 44,
+        "pf": 1.4,
+        "win": 52.3,
+        "exp_bp": 67.3
+      }
+    }
+  ]
+}

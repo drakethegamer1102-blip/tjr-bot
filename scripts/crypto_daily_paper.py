@@ -27,7 +27,10 @@ REGISTRY = {**_CREG1, **_CREG2}   # 3 original + 3 v2 (BBREAK/TURNOFMONTH/WILLIA
 # No new trades are generated for these; the existing ledger record is preserved untouched.
 # 2026-11-18: CRYPTODIP — 46 closed, PF 0.85, net -$650. Redundant with CRYPTORSI (PF 1.75),
 # which fades crypto dips far more profitably, so cutting CRYPTODIP removes a losing overlap.
-DISABLED = {"CRYPTODIP"}
+# 2026-12-11: TURNOFMONTH — 164 closed, PF 0.897, net -$1,884 (rule met), and the fee-aware
+# re-validation (select_daily_portfolio.py, 30bp/side) loses on BOTH coins full + 2021+
+# (BTC PF 0.80/0.64, ETH 0.85/0.89). Cut.
+DISABLED = {"CRYPTODIP", "TURNOFMONTH"}
 
 try:
     from tjrbot.notify.telegram import TelegramNotifier

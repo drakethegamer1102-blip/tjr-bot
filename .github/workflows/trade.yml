@@ -12,28 +12,11 @@ on:
   # / Val.town) calling workflow_dispatch — do NOT rely on GitHub's */5 or on the local Mac.
   # Times are UTC, tuned for US Eastern DAYLIGHT (EDT = UTC-4); in winter (EST) each fires 1h
   # later in ET. The nightly review commits config, keeping the schedule from auto-disabling.
-  schedule:
-    # Each job is scheduled at BOTH its EDT (UTC-4) and EST (UTC-5) UTC time; the resolve-mode
-    # step below runs it only when the America/New_York wall clock actually matches, so exactly
-    # one fires per day year-round through every DST change (no seasonal maintenance).
-    # rebound-open 09:35 ET
-    - cron: "35 13 * * 1-5"   # EDT
-    - cron: "35 14 * * 1-5"   # EST
-    # rebound-close 15:55 ET
-    - cron: "55 19 * * 1-5"   # EDT
-    - cron: "55 20 * * 1-5"   # EST
-    # summary 16:05 ET
-    - cron: "5 20 * * 1-5"    # EDT
-    - cron: "5 21 * * 1-5"    # EST
-    # weekly (Fri) 16:10 ET
-    - cron: "10 20 * * 5"     # EDT
-    - cron: "10 21 * * 5"     # EST
-    # orb-futures (sims + digest) 16:20 ET
-    - cron: "20 20 * * 1-5"   # EDT
-    - cron: "20 21 * * 1-5"   # EST
-    # review (nightly auto-tune) 16:30 ET
-    - cron: "30 20 * * 1-5"   # EDT
-    - cron: "30 21 * * 1-5"   # EST
+  # schedule: REMOVED 2026-12-11. GitHub fired these crons hours late and the exact-minute
+  # ET guard turned every run into `skip` (nothing traded/reported since 12-06). Everything
+  # time-critical now lives in daily-book.yml (always-on daemon reading the Alpaca clock),
+  # incl. the after-close sims/digest. REBOUND moved into the daily book as close->close
+  # (PF 1.26 vs 1.07 open->close on SPY). This workflow stays for manual dispatch only.
   workflow_dispatch:
     inputs:
       mode:

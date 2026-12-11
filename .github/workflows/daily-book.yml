@@ -1,0 +1,71 @@
+name: Daily Book (paper, always-on)
+
+# 2026-12-11: replaces the cron-driven trade.yml jobs. GitHub fired those crons HOURS late,
+# and the exact-minute ET guard then resolved every run to `skip` — nothing traded or reported
+# from 12-06 on. This daemon instead stays up and reads the Alpaca market clock itself:
+# rebalance at close-10min, after-close digest, crypto at 23:50 UTC, minute-level stops.
+# One job runs ~5h20m (under the 6h cap), then re-dispatches itself; a watchdog cron
+# relaunches the chain if it ever dies. Public repo -> Actions minutes are free.
+
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: "internal: set by the self-chain"
+        default: "manual"
+        type: string
+  schedule:
+    - cron: "*/30 * * * *"   # watchdog only
+
+concurrency:
+  group: daily-book
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # commit live_daily_ledger.json + sim ledgers
+  actions: write    # self-chain + watchdog re-dispatch (missing this killed memecoin 09-29)
+
+jobs:
+  guard:
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Relaunch chain if nothing is running
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          active=$(gh run list --workflow daily-book.yml -R "$GITHUB_REPOSITORY" \
+                     --json status --jq "[.[] | select(.status==\"in_progress\" or .status==\"queued\")] | length")
+          echo "active runs: $active"
+          if [ "$active" -le 1 ]; then
+            gh workflow run daily-book.yml -R "$GITHUB_REPOSITORY" -f link=watchdog
+          fi
+
+  run:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
+      ALPACA_PAPER: "true"            # hard-pinned: this book is paper-only
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONPATH: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run daily-book daemon (~5h20m)
+        run: |
+          git config user.name "tjr-bot[bot]"
+          git config user.email "tjr-bot@users.noreply.github.com"
+          timeout 19500 python scripts/daily_live.py --daemon --minutes 320 --commit || echo "daemon exit $?"
+      - name: Re-dispatch next link
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily-book.yml -R "$GITHUB_REPOSITORY" -f link=chain
