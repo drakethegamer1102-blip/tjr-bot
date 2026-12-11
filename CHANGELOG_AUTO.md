@@ -3,6 +3,17 @@
 Dated log of every change the improvement loop (or its supervising agent) ships.
 One entry per run. Newest first.
 
+## 2026-12-11 (user-directed) — LIVE DAILY BOOK launched; cron outage fixed
+
+User granted full autonomy and asked for daily trading + per-strategy Telegram review.
+- Outage: GitHub crons fired hours late; exact-minute ET guard skipped every run since 12-06
+  (no trades since 12-01). trade.yml schedule removed; new always-on daily-book.yml daemon.
+- Re-validation (select_daily_portfolio.py): edges pay overnight on ETFs -> close->close.
+  18 pairs pass the gate (SPY/QQQ/IWM/DIA + ETH MOONSHOT/BOLLREV). Portfolio since 2021 at
+  10%/lot: day-PF 1.32, maxDD -5.7%, trades ~53% of weekdays.
+- Risk: 15%/lot, 100% gross cap, 4% stop, 3% breaker, kill switch, paper-only. 171 tests pass.
+- Sims cut: TUESDAY (40t PF 0.84), TURNOFMONTH (164t PF 0.90; loses after fees).
+
 ## 2026-12-11 (autonomous) — NO CHANGE (nothing clears the gates)
 
 Ran `strategy_report.py` (equity $86,250, today $0) and `compare_strategies.py 60`.
