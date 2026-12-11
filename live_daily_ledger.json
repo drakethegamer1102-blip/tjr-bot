@@ -1,0 +1,28 @@
+{
+ "open_lots": [
+  {
+   "seq": 1,
+   "pair": "IBS@DIA",
+   "strategy": "IBS",
+   "symbol": "DIA",
+   "kind": "equity",
+   "qty": 26.0,
+   "entry_day": "2026-12-11",
+   "note": "IBS=0.04<0.2 weak-close mean reversion",
+   "entry": 490.84
+  }
+ ],
+ "closed": [],
+ "done": {
+  "equity:2026-12-11": {
+   "fired": [
+    "IBS@DIA"
+   ],
+   "halted": false,
+   "breaker": false,
+   "opened": 1,
+   "at": 1797022268.617054
+  }
+ },
+ "seq": 1
+}
