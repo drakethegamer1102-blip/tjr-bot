@@ -290,7 +290,7 @@
     ]
   },
   "TUESDAY-EQ": {
-    "equity": 50020.00000000001,
+    "equity": 50177.00000000001,
     "trades": [
       {
         "day": "2025-08-12",
@@ -490,6 +490,14 @@
         "entry": 738.39,
         "exit": 732.44,
         "pnl": -595.0,
+        "note": "Turnaround Tuesday (Mon down)"
+      },
+      {
+        "day": "2026-12-08",
+        "side": "long",
+        "entry": 722.79,
+        "exit": 724.36,
+        "pnl": 157.0,
         "note": "Turnaround Tuesday (Mon down)"
       }
     ]

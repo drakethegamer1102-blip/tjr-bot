@@ -3173,7 +3173,7 @@
     ]
   },
   "REBOUND": {
-    "equity": 67060.30000000002,
+    "equity": 67317.80000000002,
     "trades": [
       {
         "day": "2025-08-04",
@@ -4335,6 +4335,15 @@
         "points": 117.75,
         "pnl": 1177.5,
         "note": "2 consecutive down days -> reversal"
+      },
+      {
+        "day": "2026-12-08",
+        "side": "long",
+        "entry": 7235.75,
+        "exit": 7261.5,
+        "points": 25.75,
+        "pnl": 257.5,
+        "note": "2 consecutive down days -> reversal"
       }
     ]
   },
@@ -5159,7 +5168,7 @@
     ]
   },
   "CAPITULATION": {
-    "equity": 56987.5,
+    "equity": 57357.5,
     "trades": [
       {
         "day": "2025-08-04",
@@ -5465,6 +5474,15 @@
         "exit": 7271.0,
         "points": -1.0,
         "pnl": -10.0,
+        "note": "fade -1.5% panic day"
+      },
+      {
+        "day": "2026-12-11",
+        "side": "long",
+        "entry": 7039.0,
+        "exit": 7076.0,
+        "points": 37.0,
+        "pnl": 370.0,
         "note": "fade -1.5% panic day"
       }
     ]
@@ -5777,7 +5795,7 @@
     ]
   },
   "IBS": {
-    "equity": 57296.9,
+    "equity": 57236.9,
     "trades": [
       {
         "day": "2024-09-04",
@@ -6534,6 +6552,33 @@
         "points": -1.0,
         "pnl": -10.0,
         "note": "IBS=0.12<0.2 weak-close mean reversion"
+      },
+      {
+        "day": "2026-12-07",
+        "side": "long",
+        "entry": 7300.0,
+        "exit": 7231.25,
+        "points": -68.75,
+        "pnl": -687.5,
+        "note": "IBS=0.19<0.2 weak-close mean reversion"
+      },
+      {
+        "day": "2026-12-08",
+        "side": "long",
+        "entry": 7235.75,
+        "exit": 7261.5,
+        "points": 25.75,
+        "pnl": 257.5,
+        "note": "IBS=0.18<0.2 weak-close mean reversion"
+      },
+      {
+        "day": "2026-12-11",
+        "side": "long",
+        "entry": 7039.0,
+        "exit": 7076.0,
+        "points": 37.0,
+        "pnl": 370.0,
+        "note": "IBS=0.07<0.2 weak-close mean reversion"
       }
     ]
   },
