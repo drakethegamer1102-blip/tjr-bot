@@ -5795,7 +5795,7 @@
     ]
   },
   "IBS": {
-    "equity": 57236.9,
+    "equity": 56211.9,
     "trades": [
       {
         "day": "2024-09-04",
@@ -6579,6 +6579,15 @@
         "points": 37.0,
         "pnl": 370.0,
         "note": "IBS=0.07<0.2 weak-close mean reversion"
+      },
+      {
+        "day": "2026-12-15",
+        "side": "long",
+        "entry": 7069.75,
+        "exit": 6967.25,
+        "points": -102.5,
+        "pnl": -1025.0,
+        "note": "IBS=0.09<0.2 weak-close mean reversion"
       }
     ]
   },
