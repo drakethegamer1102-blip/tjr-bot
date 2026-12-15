@@ -285,6 +285,13 @@
   "digest:2026-12-15": {
    "closed_idx": 9,
    "seq": 15
+  },
+  "crypto:2026-12-15": {
+   "fired": [],
+   "halted": false,
+   "breaker": false,
+   "opened": 0,
+   "at": 1797378602.7815835
   }
  },
  "seq": 15
