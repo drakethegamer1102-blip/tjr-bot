@@ -3173,7 +3173,7 @@
     ]
   },
   "REBOUND": {
-    "equity": 67317.80000000002,
+    "equity": 67975.30000000002,
     "trades": [
       {
         "day": "2025-08-04",
@@ -4344,6 +4344,15 @@
         "points": 25.75,
         "pnl": 257.5,
         "note": "2 consecutive down days -> reversal"
+      },
+      {
+        "day": "2026-12-16",
+        "side": "long",
+        "entry": 6968.0,
+        "exit": 7033.75,
+        "points": 65.75,
+        "pnl": 657.5,
+        "note": "2 consecutive down days -> reversal"
       }
     ]
   },
@@ -5488,7 +5497,7 @@
     ]
   },
   "DIPBUYER": {
-    "equity": 57310.0,
+    "equity": 57967.5,
     "trades": [
       {
         "day": "2025-08-04",
@@ -5696,6 +5705,15 @@
         "points": -1.0,
         "pnl": -10.0,
         "note": "10d-low pullback in golden-cross uptrend"
+      },
+      {
+        "day": "2026-12-16",
+        "side": "long",
+        "entry": 6968.0,
+        "exit": 7033.75,
+        "points": 65.75,
+        "pnl": 657.5,
+        "note": "10d-low pullback in golden-cross uptrend"
       }
     ]
   },
@@ -5795,7 +5813,7 @@
     ]
   },
   "IBS": {
-    "equity": 56211.9,
+    "equity": 56869.4,
     "trades": [
       {
         "day": "2024-09-04",
@@ -6588,6 +6606,15 @@
         "points": -102.5,
         "pnl": -1025.0,
         "note": "IBS=0.09<0.2 weak-close mean reversion"
+      },
+      {
+        "day": "2026-12-16",
+        "side": "long",
+        "entry": 6968.0,
+        "exit": 7033.75,
+        "points": 65.75,
+        "pnl": 657.5,
+        "note": "IBS=0.01<0.2 weak-close mean reversion"
       }
     ]
   },
