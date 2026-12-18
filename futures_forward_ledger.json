@@ -1,5 +1,5 @@
 {
- "equity": 50326.06,
+ "equity": 51983.369999999995,
  "inception": "2026-12-05",
  "trades": [
   {
@@ -11,6 +11,17 @@
    "contracts": 1,
    "fired": [
     "DIPBUYER"
+   ]
+  },
+  {
+   "decide_day": "2026-12-17",
+   "entry_day": "2026-12-18",
+   "entry": 7041.0,
+   "exit": 7373.25,
+   "net_pnl": 1657.31,
+   "contracts": 1,
+   "fired": [
+    "GAPFILL"
    ]
   }
  ]

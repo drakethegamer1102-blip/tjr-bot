@@ -4357,7 +4357,7 @@
     ]
   },
   "GAPFILL": {
-    "equity": 64812.5,
+    "equity": 68142.5,
     "trades": [
       {
         "day": "2026-01-20",
@@ -4807,6 +4807,15 @@
         "exit": 7248.0,
         "points": 57.5,
         "pnl": 575.0,
+        "note": "fade gap-down > 0.3%"
+      },
+      {
+        "day": "2026-12-18",
+        "side": "long",
+        "entry": 7041.0,
+        "exit": 7374.0,
+        "points": 333.0,
+        "pnl": 3330.0,
         "note": "fade gap-down > 0.3%"
       }
     ]
