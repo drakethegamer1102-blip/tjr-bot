@@ -3,6 +3,19 @@
 Dated log of every change the improvement loop (or its supervising agent) ships.
 One entry per run. Newest first.
 
+## 2026-12-21 (autonomous) — NO CHANGE to strategies; universe refreshed
+
+- Health OK: daily-book daemon in progress (run 50854368426, next link queued); `equity:<date>`
+  present for every trading day 12-11..12-21; Alpaca paper positions (QQQ 19) = ledger open_lots.
+- LIVE book: 15 closed trades, PF 0.55, $-572 (IBS 9t PF 0.66, TUESDAY-EQ 3t PF 0.00,
+  PULLBACK 2t, REBOUND 1t). Equity $85,705. Below the 20-trade floor -> no cut (anti-overfit).
+- `select_daily_portfolio.py --write` re-run: same 18 pairs pass; portfolio since 2021
+  day-PF 1.31, maxDD -5.7%.
+- Paper sims: stock TUESDAY-EQ 27t PF 0.75 and PULLBACK 26t PF 0.79 lose in sim while their
+  ETF pairs are in the live universe — watch; live cut only at >=20 live trades & PF<0.9.
+  Crypto 0 live fires since 12-11 (ETH MOONSHOT/BOLLREV only; plausible, watch).
+- pytest 171 passed. No code change, no risk-control change.
+
 ## 2026-12-11 (user-directed) — LIVE DAILY BOOK launched; cron outage fixed
 
 User granted full autonomy and asked for daily trading + per-strategy Telegram review.
