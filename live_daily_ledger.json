@@ -1,17 +1,5 @@
 {
- "open_lots": [
-  {
-   "seq": 16,
-   "pair": "TUESDAY-EQ@QQQ",
-   "strategy": "TUESDAY-EQ",
-   "symbol": "QQQ",
-   "kind": "equity",
-   "qty": 19.0,
-   "entry_day": "2026-12-21",
-   "note": "Turnaround Tuesday (Mon down)",
-   "entry": 675.81
-  }
- ],
+ "open_lots": [],
  "closed": [
   {
    "seq": 1,
@@ -252,6 +240,22 @@
    "why": "next_close",
    "pnl": 30.42,
    "ret_pct": 0.244
+  },
+  {
+   "seq": 16,
+   "pair": "TUESDAY-EQ@QQQ",
+   "strategy": "TUESDAY-EQ",
+   "symbol": "QQQ",
+   "kind": "equity",
+   "qty": 19.0,
+   "entry_day": "2026-12-21",
+   "note": "Turnaround Tuesday (Mon down)",
+   "entry": 675.81,
+   "exit": 668.33,
+   "exit_day": "2026-12-22",
+   "why": "next_close",
+   "pnl": -142.12,
+   "ret_pct": -1.107
   }
  ],
  "done": {
@@ -421,6 +425,13 @@
    "breaker": false,
    "opened": 0,
    "at": 1797897050.3086946
+  },
+  "equity:2026-12-22": {
+   "fired": [],
+   "halted": false,
+   "breaker": false,
+   "opened": 0,
+   "at": 1797972640.2340684
   }
  },
  "seq": 16
