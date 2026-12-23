@@ -443,6 +443,13 @@
    "breaker": false,
    "opened": 0,
    "at": 1797983407.4536977
+  },
+  "equity:2026-12-23": {
+   "fired": [],
+   "halted": false,
+   "breaker": false,
+   "opened": 0,
+   "at": 1798059056.5435011
   }
  },
  "seq": 16
