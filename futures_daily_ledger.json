@@ -1,6 +1,6 @@
 {
   "DAYBREAK": {
-    "equity": 61322.0,
+    "equity": 61692.0,
     "trades": [
       {
         "day": "2025-08-04",
@@ -3177,6 +3177,15 @@
         "exit": 7386.5,
         "points": -29.5,
         "pnl": -295.0,
+        "note": "bull regime (>200d SMA)"
+      },
+      {
+        "day": "2026-12-24",
+        "side": "long",
+        "entry": 7454.25,
+        "exit": 7491.25,
+        "points": 37.0,
+        "pnl": 370.0,
         "note": "bull regime (>200d SMA)"
       }
     ]
