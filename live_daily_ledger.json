@@ -1,5 +1,50 @@
 {
- "open_lots": [],
+ "open_lots": [
+  {
+   "seq": 17,
+   "pair": "TUESDAY-EQ@SPY",
+   "strategy": "TUESDAY-EQ",
+   "symbol": "SPY",
+   "kind": "equity",
+   "qty": 17.0,
+   "entry_day": "2026-12-28",
+   "note": "Turnaround Tuesday (Mon down)",
+   "entry": 737.91
+  },
+  {
+   "seq": 18,
+   "pair": "TUESDAY-EQ@QQQ",
+   "strategy": "TUESDAY-EQ",
+   "symbol": "QQQ",
+   "kind": "equity",
+   "qty": 18.0,
+   "entry_day": "2026-12-28",
+   "note": "Turnaround Tuesday (Mon down)",
+   "entry": 677.82
+  },
+  {
+   "seq": 19,
+   "pair": "TUESDAY-EQ@IWM",
+   "strategy": "TUESDAY-EQ",
+   "symbol": "IWM",
+   "kind": "equity",
+   "qty": 48.0,
+   "entry_day": "2026-12-28",
+   "note": "Turnaround Tuesday (Mon down)",
+   "entry": 266.73
+  },
+  {
+   "seq": 20,
+   "pair": "IBS@IWM",
+   "strategy": "IBS",
+   "symbol": "IWM",
+   "kind": "equity",
+   "qty": 48.0,
+   "entry_day": "2026-12-28",
+   "note": "IBS=0.11<0.2 weak-close mean reversion",
+   "entry": 266.73
+  }
+ ],
  "closed": [
   {
    "seq": 1,
@@ -500,7 +545,19 @@
    "breaker": false,
    "opened": 0,
    "at": 1798415404.7597926
+  },
+  "equity:2026-12-28": {
+   "fired": [
+    "TUESDAY-EQ@SPY",
+    "TUESDAY-EQ@QQQ",
+    "TUESDAY-EQ@IWM",
+    "IBS@IWM"
+   ],
+   "halted": false,
+   "breaker": false,
+   "opened": 4,
+   "at": 1798491069.9874275
   }
  },
- "seq": 16
+ "seq": 20
 }
