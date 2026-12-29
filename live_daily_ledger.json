@@ -1,48 +1,26 @@
 {
  "open_lots": [
   {
-   "seq": 17,
-   "pair": "TUESDAY-EQ@SPY",
-   "strategy": "TUESDAY-EQ",
+   "seq": 21,
+   "pair": "REBOUND@SPY",
+   "strategy": "REBOUND",
    "symbol": "SPY",
    "kind": "equity",
    "qty": 17.0,
-   "entry_day": "2026-12-28",
-   "note": "Turnaround Tuesday (Mon down)",
-   "entry": 737.91
+   "entry_day": "2026-12-29",
+   "note": "2 consecutive down days -> reversal",
+   "entry": 736.27
   },
   {
-   "seq": 18,
-   "pair": "TUESDAY-EQ@QQQ",
-   "strategy": "TUESDAY-EQ",
+   "seq": 22,
+   "pair": "IBS@QQQ",
+   "strategy": "IBS",
    "symbol": "QQQ",
    "kind": "equity",
-   "qty": 18.0,
-   "entry_day": "2026-12-28",
-   "note": "Turnaround Tuesday (Mon down)",
-   "entry": 677.82
-  },
-  {
-   "seq": 19,
-   "pair": "TUESDAY-EQ@IWM",
-   "strategy": "TUESDAY-EQ",
-   "symbol": "IWM",
-   "kind": "equity",
-   "qty": 48.0,
-   "entry_day": "2026-12-28",
-   "note": "Turnaround Tuesday (Mon down)",
-   "entry": 266.73
-  },
-  {
-   "seq": 20,
-   "pair": "IBS@IWM",
-   "strategy": "IBS",
-   "symbol": "IWM",
-   "kind": "equity",
-   "qty": 48.0,
-   "entry_day": "2026-12-28",
-   "note": "IBS=0.11<0.2 weak-close mean reversion",
-   "entry": 266.73
+   "qty": 19.0,
+   "entry_day": "2026-12-29",
+   "note": "IBS=0.17<0.2 weak-close mean reversion",
+   "entry": 674.49
   }
  ],
  "closed": [
@@ -301,6 +279,70 @@
    "why": "next_close",
    "pnl": -142.12,
    "ret_pct": -1.107
+  },
+  {
+   "seq": 17,
+   "pair": "TUESDAY-EQ@SPY",
+   "strategy": "TUESDAY-EQ",
+   "symbol": "SPY",
+   "kind": "equity",
+   "qty": 17.0,
+   "entry_day": "2026-12-28",
+   "note": "Turnaround Tuesday (Mon down)",
+   "entry": 737.91,
+   "exit": 736.27,
+   "exit_day": "2026-12-29",
+   "why": "next_close",
+   "pnl": -27.88,
+   "ret_pct": -0.222
+  },
+  {
+   "seq": 18,
+   "pair": "TUESDAY-EQ@QQQ",
+   "strategy": "TUESDAY-EQ",
+   "symbol": "QQQ",
+   "kind": "equity",
+   "qty": 18.0,
+   "entry_day": "2026-12-28",
+   "note": "Turnaround Tuesday (Mon down)",
+   "entry": 677.82,
+   "exit": 674.49,
+   "exit_day": "2026-12-29",
+   "why": "next_close",
+   "pnl": -59.94,
+   "ret_pct": -0.491
+  },
+  {
+   "seq": 19,
+   "pair": "TUESDAY-EQ@IWM",
+   "strategy": "TUESDAY-EQ",
+   "symbol": "IWM",
+   "kind": "equity",
+   "qty": 48.0,
+   "entry_day": "2026-12-28",
+   "note": "Turnaround Tuesday (Mon down)",
+   "entry": 266.73,
+   "exit": 266.44,
+   "exit_day": "2026-12-29",
+   "why": "next_close",
+   "pnl": -13.92,
+   "ret_pct": -0.109
+  },
+  {
+   "seq": 20,
+   "pair": "IBS@IWM",
+   "strategy": "IBS",
+   "symbol": "IWM",
+   "kind": "equity",
+   "qty": 48.0,
+   "entry_day": "2026-12-28",
+   "note": "IBS=0.11<0.2 weak-close mean reversion",
+   "entry": 266.73,
+   "exit": 266.44,
+   "exit_day": "2026-12-29",
+   "why": "next_close",
+   "pnl": -13.92,
+   "ret_pct": -0.109
   }
  ],
  "done": {
@@ -568,7 +610,17 @@
    "breaker": false,
    "opened": 0,
    "at": 1798501837.2572567
+  },
+  "equity:2026-12-29": {
+   "fired": [
+    "REBOUND@SPY",
+    "IBS@QQQ"
+   ],
+   "halted": false,
+   "breaker": false,
+   "opened": 2,
+   "at": 1798577442.005562
   }
  },
- "seq": 20
+ "seq": 22
 }
