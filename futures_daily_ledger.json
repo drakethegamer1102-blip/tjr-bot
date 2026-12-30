@@ -1,6 +1,6 @@
 {
   "DAYBREAK": {
-    "equity": 61334.5,
+    "equity": 135017.0,
     "trades": [
       {
         "day": "2025-08-04",
@@ -3205,11 +3205,20 @@
         "points": -29.75,
         "pnl": -297.5,
         "note": "bull regime (>200d SMA)"
+      },
+      {
+        "day": "2026-12-30",
+        "side": "long",
+        "entry": 0.0,
+        "exit": 7368.25,
+        "points": 7368.25,
+        "pnl": 73682.5,
+        "note": "bull regime (>200d SMA)"
       }
     ]
   },
   "REBOUND": {
-    "equity": 67975.30000000002,
+    "equity": 141657.80000000002,
     "trades": [
       {
         "day": "2025-08-04",
@@ -4389,11 +4398,20 @@
         "points": 65.75,
         "pnl": 657.5,
         "note": "2 consecutive down days -> reversal"
+      },
+      {
+        "day": "2026-12-30",
+        "side": "long",
+        "entry": 0.0,
+        "exit": 7368.25,
+        "points": 7368.25,
+        "pnl": 73682.5,
+        "note": "2 consecutive down days -> reversal"
       }
     ]
   },
   "GAPFILL": {
-    "equity": 68142.5,
+    "equity": 141825.0,
     "trades": [
       {
         "day": "2026-01-20",
@@ -4852,6 +4870,15 @@
         "exit": 7374.0,
         "points": 333.0,
         "pnl": 3330.0,
+        "note": "fade gap-down > 0.3%"
+      },
+      {
+        "day": "2026-12-30",
+        "side": "long",
+        "entry": 0.0,
+        "exit": 7368.25,
+        "points": 7368.25,
+        "pnl": 73682.5,
         "note": "fade gap-down > 0.3%"
       }
     ]

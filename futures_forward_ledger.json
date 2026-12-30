@@ -1,5 +1,5 @@
 {
- "equity": 51983.369999999995,
+ "equity": 88820.68,
  "inception": "2026-12-05",
  "trades": [
   {
@@ -19,6 +19,17 @@
    "entry": 7041.0,
    "exit": 7373.25,
    "net_pnl": 1657.31,
+   "contracts": 1,
+   "fired": [
+    "GAPFILL"
+   ]
+  },
+  {
+   "decide_day": "2026-12-29",
+   "entry_day": "2026-12-30",
+   "entry": 0.0,
+   "exit": 7368.25,
+   "net_pnl": 36837.31,
    "contracts": 1,
    "fired": [
     "GAPFILL"
