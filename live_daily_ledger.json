@@ -1,26 +1,15 @@
 {
  "open_lots": [
   {
-   "seq": 21,
+   "seq": 23,
    "pair": "REBOUND@SPY",
    "strategy": "REBOUND",
    "symbol": "SPY",
    "kind": "equity",
    "qty": 17.0,
-   "entry_day": "2026-12-29",
+   "entry_day": "2026-12-30",
    "note": "2 consecutive down days -> reversal",
-   "entry": 736.27
-  },
-  {
-   "seq": 22,
-   "pair": "IBS@QQQ",
-   "strategy": "IBS",
-   "symbol": "QQQ",
-   "kind": "equity",
-   "qty": 19.0,
-   "entry_day": "2026-12-29",
-   "note": "IBS=0.17<0.2 weak-close mean reversion",
-   "entry": 674.49
+   "entry": 730.19
   }
  ],
  "closed": [
@@ -343,6 +332,38 @@
    "why": "next_close",
    "pnl": -13.92,
    "ret_pct": -0.109
+  },
+  {
+   "seq": 21,
+   "pair": "REBOUND@SPY",
+   "strategy": "REBOUND",
+   "symbol": "SPY",
+   "kind": "equity",
+   "qty": 17.0,
+   "entry_day": "2026-12-29",
+   "note": "2 consecutive down days -> reversal",
+   "entry": 736.27,
+   "exit": 730.19,
+   "exit_day": "2026-12-30",
+   "why": "next_close",
+   "pnl": -103.36,
+   "ret_pct": -0.826
+  },
+  {
+   "seq": 22,
+   "pair": "IBS@QQQ",
+   "strategy": "IBS",
+   "symbol": "QQQ",
+   "kind": "equity",
+   "qty": 19.0,
+   "entry_day": "2026-12-29",
+   "note": "IBS=0.17<0.2 weak-close mean reversion",
+   "entry": 674.49,
+   "exit": 669.6571,
+   "exit_day": "2026-12-30",
+   "why": "next_close",
+   "pnl": -91.82,
+   "ret_pct": -0.717
   }
  ],
  "done": {
@@ -631,7 +652,16 @@
    "breaker": false,
    "opened": 0,
    "at": 1798588251.1000597
+  },
+  "equity:2026-12-30": {
+   "fired": [
+    "REBOUND@SPY"
+   ],
+   "halted": false,
+   "breaker": false,
+   "opened": 1,
+   "at": 1798663810.660106
   }
  },
- "seq": 22
+ "seq": 23
 }
