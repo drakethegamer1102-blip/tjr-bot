@@ -661,6 +661,10 @@
    "breaker": false,
    "opened": 1,
    "at": 1798663810.660106
+  },
+  "digest:2026-12-30": {
+   "closed_idx": 22,
+   "seq": 23
   }
  },
  "seq": 23
