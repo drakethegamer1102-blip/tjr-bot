@@ -3218,7 +3218,7 @@
     ]
   },
   "REBOUND": {
-    "equity": 141657.80000000002,
+    "equity": 214740.30000000002,
     "trades": [
       {
         "day": "2025-08-04",
@@ -4407,11 +4407,20 @@
         "points": 7368.25,
         "pnl": 73682.5,
         "note": "2 consecutive down days -> reversal"
+      },
+      {
+        "day": "2026-12-31",
+        "side": "long",
+        "entry": 0.0,
+        "exit": 7308.25,
+        "points": 7308.25,
+        "pnl": 73082.5,
+        "note": "2 consecutive down days -> reversal"
       }
     ]
   },
   "GAPFILL": {
-    "equity": 141825.0,
+    "equity": 214907.5,
     "trades": [
       {
         "day": "2026-01-20",
@@ -4879,6 +4888,15 @@
         "exit": 7368.25,
         "points": 7368.25,
         "pnl": 73682.5,
+        "note": "fade gap-down > 0.3%"
+      },
+      {
+        "day": "2026-12-31",
+        "side": "long",
+        "entry": 0.0,
+        "exit": 7308.25,
+        "points": 7308.25,
+        "pnl": 73082.5,
         "note": "fade gap-down > 0.3%"
       }
     ]
