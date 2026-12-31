@@ -1,15 +1,15 @@
 {
  "open_lots": [
   {
-   "seq": 23,
+   "seq": 24,
    "pair": "REBOUND@SPY",
    "strategy": "REBOUND",
    "symbol": "SPY",
    "kind": "equity",
    "qty": 17.0,
-   "entry_day": "2026-12-30",
+   "entry_day": "2026-12-31",
    "note": "2 consecutive down days -> reversal",
-   "entry": 730.19
+   "entry": 721.52
   }
  ],
  "closed": [
@@ -364,6 +364,22 @@
    "why": "next_close",
    "pnl": -91.82,
    "ret_pct": -0.717
+  },
+  {
+   "seq": 23,
+   "pair": "REBOUND@SPY",
+   "strategy": "REBOUND",
+   "symbol": "SPY",
+   "kind": "equity",
+   "qty": 17.0,
+   "entry_day": "2026-12-30",
+   "note": "2 consecutive down days -> reversal",
+   "entry": 730.19,
+   "exit": 721.52,
+   "exit_day": "2026-12-31",
+   "why": "next_close",
+   "pnl": -147.39,
+   "ret_pct": -1.187
   }
  ],
  "done": {
@@ -672,7 +688,16 @@
    "breaker": false,
    "opened": 0,
    "at": 1798674625.5830371
+  },
+  "equity:2026-12-31": {
+   "fired": [
+    "REBOUND@SPY"
+   ],
+   "halted": false,
+   "breaker": false,
+   "opened": 1,
+   "at": 1798750236.9103181
   }
  },
- "seq": 23
+ "seq": 24
 }
